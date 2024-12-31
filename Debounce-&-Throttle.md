@@ -8,23 +8,23 @@ Debounce란, 입력이 연달아 들어올 때 여러 입력을 그룹으로 묶
 예를 들어 1ms 단위로 10번 들어오고 10초 쉬었다가 1ms 단위로 100번 들어왔다면 각각을 단 두번의 입력으로 그룹지어서 처리한다.
 검색창 input 입력시 매 입력 이벤트마다 조회 요청을 하는 것이 아니라, input 단위를 시간(interval)을 기준으로 그룹지어서 조회 요청을 줄일 수 있다.
 
-# 핵심
+## 핵심
 debounce의 핵심은 "마지막 호출로부터 일정 시간이 지난 후 실행"
 
-# 구현 ([PR](https://github.com/namnameeroo/javascript/pull/1))
+## 구현 ([PR](https://github.com/namnameeroo/javascript/pull/1))
 
-## setTimeout
+### setTimeout
 setTimeout으로 함수 호출할 때 시간 지연을 걸어두고, 시간 지연이 진행중일 때는 함수 호출을 취소한다. (clearTimeout)
 시간지연이 끝난 요청에 대해서만 함수가 실행된다.
 
-## this
+### this
 반환 함수를 호출할 때 클로저를 활용해 객체의 context를 바인딩해주었다. 이를 통해 객체 메서드로도 사용할 수 있게 되고, UI 컴포넌트에서의 활용도도 높일 수 있게 된다. 결과적으로, this 컨텍스트 처리를 통해 debounce된 함수가 원래 함수의 문맥(context)을 그대로 유지하게 해주어, 객체 지향 프로그래밍에서 더 자연스럽고 예측 가능한 동작을 보장할 수 있다.
 
 `호출할 함수.apply(context, args)`
 
 
 
-# 이미지화
+## 이미지화
 처음 전기가 통하면서 전구가 들어올 때, 파사사삭 하고 쨍 켜지는 것처럼, 무수한 요청이 빠른 시간 안에 들어왔을 때 가장 처음 요청이나 가장 마지막 요청에 대해서만 진행한다.
 
 ![Kapture 2024-12-31 at 13 50 01](https://github.com/user-attachments/assets/92bf83b7-28d2-4c1c-abf9-804ee3e30d72)
@@ -65,22 +65,22 @@ justSearch();
 
 - 프로그래밍이 아닌 기기 설계에서도 쓰이는데, 리소스의 과다 사용시 '의도적인 성능 낮추기'의 실행 같은 의미로 쓰인다.
 
-# 핵심
+## 핵심
 throttle은 "마지막 호출로부터 일정 시간이 지난 후 실행"이라는 점은 debounce와 동일하다고 볼 수 있지만, 
 중간 호출을 아예 무시한다는 점에서 debounce와 차이가 있다.
 
-# 구현 ([PR](https://github.com/namnameeroo/javascript/pull/2))
-## lastCallTime
+## 구현 ([PR](https://github.com/namnameeroo/javascript/pull/2))
+### lastCallTime
 throttle은 시간 간격에 따라 조건적으로 함수를 실행하기 때문에 마지막 호출 시점을 변수에 저장해두었다.
 Date.now()로 현재 시간을 구하고, 마지막 실행 시간과의 차이를 비교한다.
 정해진 대기 시간(wait)이 지나지 않았다면 함수 실행을 무시하고, 시간이 지났다면 함수를 실행하고 마지막 실행 시간을 갱신한다.
 
-## this
+### this
 debounce와 마찬가지로 반환 함수를 호출할 때 클로저를 활용해 객체의 context를 바인딩해준다.
 
 `호출할 함수.apply(context, args)`
 
-# 이미지화
+## 이미지화
 본래 의미는 목을 조르는 행위를 지칭한다. 이 점에서 유래하여 무언가의 출력을 조절하는 뜻도 가지고 있는데, 기계장치에 연결된 액체나 기체가 흐르는 관에 달린 밸브를 조절하는 광경을 생각해보면 적절한 의미 확장인 셈이다.
 
 ## 실시간 검색과 throttle
