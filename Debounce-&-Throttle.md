@@ -136,10 +136,11 @@ handleSearch('안녕하세요');// 타이핑 멈추면 이 값으로 API 호출
 
 ***
 
-# Debounce, Throttle, RequestAnimationFrame의 목적과 차이점
+# In Summary
+- Debounce, Throttle, RequestAnimationFrame의 목적과 차이점
 - 이벤트 핸들러를 처리하기 위한 세 가지 기술!
 
-# Debounce
+## Debounce
 - **목적**: 연속된 여러 이벤트를 하나의 이벤트로 **그룹화**
 - **동작**: 마지막 이벤트 후 일정 시간이 지나면 실행
 - **예시**: 검색창 자동완성 
@@ -149,7 +150,7 @@ handleSearch('안녕하세요');// 타이핑 멈추면 이 값으로 API 호출
   }, 500));
   ```
 
-# Throttle
+## Throttle
 - **목적**: 일정 시간 간격으로 실행을 보장
 - **동작**: X밀리초마다 정확히 한 번씩 실행
 - **예시**: 스크롤 위치 체크
@@ -159,7 +160,7 @@ handleSearch('안녕하세요');// 타이핑 멈추면 이 값으로 API 호출
   }, 200));
   ```
 
-# RequestAnimationFrame (rAF)
+## RequestAnimationFrame (rAF)
 - **목적**: 부드러운 애니메이션을 위한 최적화
 - **동작**: 브라우저의 리페인트 타이밍에 맞춰 실행 (보통 60fps)
 - **예시**: 스크롤 애니메이션
